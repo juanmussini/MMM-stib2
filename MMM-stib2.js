@@ -1,7 +1,7 @@
 Module.register("MMM-stib2", {
   defaults: {
     apiToken: "",
-    apiBaseUrl: "https://data.belgianmobility.io",
+    apiBaseUrl: "https://api-management-opendata-production.azure-api.net",
     stops: []
   },
 
@@ -37,7 +37,7 @@ Module.register("MMM-stib2", {
   },
 
   update: function() {
-    const apiBaseUrl = (this.config.apiBaseUrl || "https://data.belgianmobility.io").replace(/\/$/, "");
+    const apiBaseUrl = (this.config.apiBaseUrl || "https://api-management-opendata-production.azure-api.net").replace(/\/$/, "");
     let urlTimes = `${apiBaseUrl}/api/datasets/stibmivb/rt/WaitingTimes?where=`;
     //let urlTimes = `${apiBaseUrl}/api/explore/v2.1/catalog/datasets/waiting-time-rt-production/records?apikey=${this.config.apiToken}&where=`;
     const ids = this.getIds();
