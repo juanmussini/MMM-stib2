@@ -39,6 +39,7 @@ Module.register("MMM-stib2", {
   update: function() {
     const apiBaseUrl = (this.config.apiBaseUrl || "https://data.belgianmobility.io").replace(/\/$/, "");
     let urlTimes = `${apiBaseUrl}/api/datasets/stibmivb/rt/WaitingTimes?where=`;
+    let urlTimes = `${apiBaseUrl}/api/explore/v2.1/catalog/datasets/waiting-time-rt-production/records?apikey=${this.config.apiToken}&where=`;
     const ids = this.getIds();
     const promises = [];
 

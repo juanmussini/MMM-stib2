@@ -55,7 +55,7 @@ See below for details.
 
 Option     | Description
 ---------- | ----------------------------------------------------------------------------------------------------------------
-`apiToken` | _Required_ STIB open data API token. The module sends it in the `bmc-partner-key` HTTP header.
+`apiToken` | _Required_ STIB open data API token. See below for instructions on getting such a token.
 `apiBaseUrl` | _Optional_ Base URL for the OpenData API. Defaults to `https://data.belgianmobility.io`.
 `stops`    | _Required_ Array of stop objects. A stop object has a freetext `name` and an `ìd` property. `id` is an array of ids for bus stops. These id can be found in the `stops.txt` file from the STIB GTFS dataset.
 
