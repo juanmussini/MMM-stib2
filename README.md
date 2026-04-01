@@ -11,6 +11,7 @@ This module will group stops and will only show a single bus (or tram, metro) ro
 The module also queries the STIB messages API for disruptions and shows such disruptions. It also shows icons when the actual waiting time is unknown (only theoretical time is available), the vehicle is blocked or the vehicle is the last of the day (end of service).
 
 It relies on the STIB OpenData API hosted on Belgian Mobility Data: <https://data.belgianmobility.io> . It requires an access token that can be obtained for free.
+It queries the realtime endpoint `/api/datasets/stibmivb/rt/WaitingTimes`.
 
 I wrote this module for my own usage, and it comes with no guarantee. However, I'm not opposed to fixing (small) issues or merging pull requests.
 
