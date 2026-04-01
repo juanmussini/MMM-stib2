@@ -10,7 +10,8 @@ This module will group stops and will only show a single bus (or tram, metro) ro
 
 The module also queries the STIB messages API for disruptions and shows such disruptions. It also shows icons when the actual waiting time is unknown (only theoretical time is available), the vehicle is blocked or the vehicle is the last of the day (end of service).
 
-It relies on the STIB OpenData API: <https://opendata.stib-mivb.be> . It requires an access token that can be obtained for free.
+It relies on the STIB OpenData API hosted on Belgian Mobility Data: <https://data.belgianmobility.io> . It requires an access token that can be obtained for free.
+It queries the realtime endpoint `/api/datasets/stibmivb/rt/WaitingTimes`.
 
 I wrote this module for my own usage, and it comes with no guarantee. However, I'm not opposed to fixing (small) issues or merging pull requests.
 
@@ -32,6 +33,7 @@ var config = {
         position: "bottom_right",
         config: {
           apiToken: "STIB OPEN DATA API TOKEN",
+          apiBaseUrl: "https://data.belgianmobility.io",
           stops: [{
             name: "Delta",
             id: ["3546", "3520"]
@@ -53,13 +55,14 @@ See below for details.
 
 Option     | Description
 ---------- | ----------------------------------------------------------------------------------------------------------------
-`apiToken` | _Required_ STIB open data API token. See below for instructions on getting such a token.
+`apiToken` | _Required_ STIB open data API token. The module sends it in the `bmc-partner-key` HTTP header.
+`apiBaseUrl` | _Optional_ Base URL for the OpenData API. Defaults to `https://data.belgianmobility.io`.
 `stops`    | _Required_ Array of stop objects. A stop object has a freetext `name` and an `ìd` property. `id` is an array of ids for bus stops. These id can be found in the `stops.txt` file from the STIB GTFS dataset.
 
 
 ## STIB OpenData
 
-To create a STIB OpenData token, go to <https://opendata.stib-mivb.be/> and create an account.
+To create a STIB OpenData token, go to <https://data.belgianmobility.io/> and create an account.
 In "My Space", click on "Operation Monitoring", then "Subscribe".
 Then, go to "Subscriptions" and generate keys. The token you should use in the configuration of this module is the "Access Token".
 Use -1 to specify an API token that never expires.

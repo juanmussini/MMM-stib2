@@ -1,6 +1,7 @@
 Module.register("MMM-stib2", {
   defaults: {
     apiToken: "",
+    apiBaseUrl: "https://data.belgianmobility.io",
     stops: []
   },
 
@@ -36,18 +37,20 @@ Module.register("MMM-stib2", {
   },
 
   update: function() {
-    let urlTimes = `https://data.stib-mivb.be/api/explore/v2.1/catalog/datasets/waiting-time-rt-production/records?apikey=${this.config.apiToken}&where=`;
+    const apiBaseUrl = (this.config.apiBaseUrl || "https://data.belgianmobility.io").replace(/\/$/, "");
+    let urlTimes = `${apiBaseUrl}/api/datasets/stibmivb/rt/WaitingTimes?where=`;
     const ids = this.getIds();
     const promises = [];
 
-    urlTimes += encodeURIComponent( "pointid IN (" + ids.map(a => '"' + a + '"' ).join(",") + ")" )
+    urlTimes += encodeURIComponent(ids.map(id => `pointid=\"${id}\"`).join(" OR "));
     this.fetch(urlTimes).then(response => this.processData(response)).then(() => this.updateDom(this.config.animationSpeed));
 
     // TODO  fetch traveller info
   },
 
   fetch: function(url) {
-    return fetch(url).then(this.handleErrors).then(r => r.json()).catch(console.error);
+    const headers = this.config.apiToken ? { "bmc-partner-key": this.config.apiToken } : {};
+    return fetch(url, { headers }).then(this.handleErrors).then(r => r.json()).catch(console.error);
     //Not sure the error handling is ideal here
   },
 
@@ -68,9 +71,12 @@ Module.register("MMM-stib2", {
 
     this.stibData = {};
 
-    for (var i = 0; i < response.results.length; i++) {
-      var point = response.results[i];
-      point.passingtimes = JSON.parse(point.passingtimes);
+    const results = response.results || response.data || [];
+    for (var i = 0; i < results.length; i++) {
+      var point = results[i];
+      if (typeof point.passingtimes === "string") {
+        point.passingtimes = JSON.parse(point.passingtimes);
+      }
 
       for (var j = 0; j < point.passingtimes.length; j++) {
         var passage = point.passingtimes[j];
