@@ -76,7 +76,15 @@ Module.register("MMM-stib2", {
     for (var i = 0; i < results.length; i++) {
       var point = results[i];
       if (typeof point.passingtimes === "string") {
-        point.passingtimes = JSON.parse(point.passingtimes);
+        try {
+          point.passingtimes = JSON.parse(point.passingtimes);
+        } catch (error) {
+          console.error("Unable to parse passingtimes payload", point.passingtimes, error);
+          point.passingtimes = [];
+        }
+      }
+      if (!Array.isArray(point.passingtimes)) {
+        point.passingtimes = [];
       }
 
       for (var j = 0; j < point.passingtimes.length; j++) {
@@ -117,7 +125,7 @@ Module.register("MMM-stib2", {
     var wrapper = document.createElement("div");
     wrapper.classList.add("stib-table", "small");
 
-    if (Object.keys(this.stibData).length > 1) {
+    if (Object.keys(this.stibData).length > 0) {
       return this.getTable();
     } else {
       // TODO improve
